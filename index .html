@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kendra Shala Nagdevwadi</title>
+    <style>
+        /* Reset & No-Scroll Full-Screen Setup */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html, body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; /* Prevents scrolling completely */
+            display: flex;
+            flex-direction: column;
+            background-color: #f4f7f6;
+            color: #333;
+        }
+
+        /* Header & Navigation Bar */
+        header {
+            height: 12vh;
+            background-color: #1e3a8a;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        nav button {
+            background: transparent;
+            border: 2px solid transparent;
+            color: white;
+            padding: 8px 18px;
+            margin-left: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        nav button:hover, nav button.active {
+            background-color: #ffffff;
+            color: #1e3a8a;
+            font-weight: bold;
+        }
+
+        /* Main Content Area (Fits strictly between Header & Footer) */
+        main {
+            height: 80vh;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 5%;
+        }
+
+        .page {
+            display: none; /* Hidden by default */
+            width: 100%;
+            height: 100%;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .page.active {
+            display: flex; /* Only active page is shown */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Page 1: Home Styling */
+        .hero-title {
+            font-size: 2.8rem;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .school-img {
+            max-height: 52vh;
+            max-width: 85%;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            object-fit: cover;
+            border: 4px solid white;
+        }
+
+        /* Page 2: Academics & Teachers Styling */
+        .section-heading {
+            font-size: 2rem;
+            color: #1e3a8a;
+            margin-bottom: 20px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+            height: 62vh;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+        }
+
+        .card h3 {
+            color: #1e3a8a;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #1e3a8a;
+        }
+
+        .info-list {
+            list-style: none;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .info-list li::before {
+            content: "✔ ";
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        /* Page 3: Functions Styling */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+            height: 55vh;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-top: 5px solid #1e3a8a;
+        }
+
+        .event-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .event-card h3 {
+            color: #1e3a8a;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .event-card p {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            height: 8vh;
+            background-color: #1e293b;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            font-size: 0.95rem;
+        }
+
+        .page-indicator {
+            background-color: #334155;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <header>
+        <div class="logo">Kendra Shala Nagdevwadi</div>
+        <nav>
+            <button id="btn-1" class="active" onclick="showPage(1)">Home</button>
+            <button id="btn-2" onclick="showPage(2)">Teachers & Classes</button>
+            <button id="btn-3" onclick="showPage(3)">Functions</button>
+        </nav>
+    </header>
+
+    <!-- Main Content (3 Non-Scrolling Pages) -->
+    <main>
+        <!-- PAGE 1: School Name & Image -->
+        <section id="page-1" class="page active">
+            <h1 class="hero-title">Kendra Shala Nagdevwadi</h1>
+            <p class="hero-subtitle">Nurturing Young Minds for a Brighter Tomorrow</p>
+            <!-- Replace the src link below with your actual school image file name, e.g., src="school.jpg" -->
+            <img src="https://unsplash.com" alt="Kendra Shala Nagdevwadi Building" class="school-img">
+        </section>
+
+        <!-- PAGE 2: Teachers, Classrooms & Standards -->
+        <section id="page-2" class="page">
+            <h2 class="section-heading">Teachers, Classrooms & Standards</h2>
+            <div class="grid-2">
+                <!-- Teachers Card -->
+                <div class="card">
+                    <h3>Our Teaching Staff</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Teacher Name</th>
+                                <th>Qualification</th>
+                                <th>Subject / Role</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Shri. R. S. Patil</td>
+                                <td>M.A., B.Ed.</td>
+                                <td>Headmaster / Marathi</td>
+                            </tr>
+                            <tr>
+                                <td>Smt. S. K. Deshmukh</td>
+                                <td>B.Sc., D.Ed.</td>
+                                <td>Mathematics & Science</td>
+                            </tr>
+                            <tr>
+                                <td>Shri. A. M. Jadhav</td>
+                                <td>B.A., D.Ed.</td>
+                                <td>English & Social Studies</td>
+                            </tr>
+                            <tr>
+                                <td>Smt. P. V. Shinde</td>
+                                <td>B.A., D.Ed.</td>
+                                <td>Primary Classes (1st - 4th)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Classrooms & Standards Card -->
+                <div class="card">
+                    <h3>Standards & Classroom Facilities</h3>
+                    <ul class="info-list">
+                        <li><strong>Standards Offered:</strong> 1st Standard to 7th Standard</li>
+                        <li><strong>Total Classrooms:</strong> 7 Spacious, Well-Ventilated Rooms</li>
+                        <li><strong>Digital Learning:</strong> E-Learning Smart Classroom & Projector</li>
+                        <li><strong>Library Corner:</strong> Storybooks & Reference Books for all grades</li>
+                        <li><strong>Safe Campus:</strong> Clean drinking water & playground facility</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 3: School Functions -->
+        <section id="page-3" class="page">
+            <h2 class="section-heading">School Functions & Celebrations</h2>
+            <div class="grid-3">
+                <div class="event-card">
+                    <div class="event-icon">🇮🇳</div>
+                    <h3>National Festivals</h3>
+
+                  
